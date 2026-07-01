@@ -6,10 +6,13 @@
   border: none;
   border-radius: 0;
   min-height: 28px;
+  
+  margin-top: 3px;
 
   font-family: 'PopJoy';
-  font-size: 15px;
+  font-size: 18px;
 }
+
 
 /* Utils */
 .hidden {
@@ -22,43 +25,87 @@ tooltip {
 
 /* Bubble */
 .modules-left,
+#workspaces,
 #language,
 #pulseaudio,
 #cpu,
 #battery,
 #network,
 #bluetooth {
-  border-radius: 13px;
-  background: rgba(255, 255, 255, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 0 2px;
+  
+  border-radius: 22px;
+
+  /* Base glass tint */
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.55);
 
   background-image:
-    radial-gradient(circle at 15% 15%,
-      rgba(255,255,255,0.95),
-      rgba(255,255,255,0.4) 25%,
-      rgba(255,255,255,0.0) 45%
+    /* Primary top-left specular highlight (the big glossy blob) */
+    radial-gradient(ellipse 60% 45% at 20% 12%,
+      rgba(255,255,255,0.98),
+      rgba(255,255,255,0.55) 30%,
+      rgba(255,255,255,0.0) 60%
     ),
-    radial-gradient(circle at 85% 90%,
-      rgba(255,255,255,0.6),
-      rgba(255,255,255,0.0) 55%
+    /* Secondary soft highlight bottom-right */
+    radial-gradient(circle at 88% 92%,
+      rgba(255,255,255,0.5),
+      rgba(255,255,255,0.0) 50%
     ),
+    /* Subtle blue-cyan tint pooling in the lower half (Frutiger Aero color cast) */
+    radial-gradient(ellipse 90% 60% at 50% 100%,
+      rgba(120, 210, 255, 0.18),
+      rgba(120, 210, 255, 0.0) 70%
+    ),
+    /* Vertical glass sheen: bright top fading to darker glassy bottom */
+    linear-gradient(180deg,
+      rgba(255,255,255,0.55) 0%,
+      rgba(255,255,255,0.15) 35%,
+      rgba(200,230,255,0.08) 60%,
+      rgba(0,20,40,0.08) 100%
+    ),
+    /* Vignette to round off the edges like the Wii U tiles */
     radial-gradient(circle at center,
       rgba(255,255,255,0.0) 55%,
-      rgba(0,0,0,0.08) 100%
+      rgba(0,0,0,0.10) 100%
     );
-
-  box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.25),
-    inset 0 0 6px rgba(0, 0, 0, 0.2),
-    inset 0 1px 2px rgba(255, 255, 255, 0.6);
 }
 
 /* Main modules */
 .modules-left {
   min-width: 150px;
   margin-left: 8px;
-  margin-top: 10px;
   margin-bottom: 5px;
+  
+  padding: 0 5px;
+  
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+
+  background-image:
+    radial-gradient(ellipse 60% 45% at 20% 12%,
+      rgba(255,255,255,0.98),
+      rgba(255,255,255,0.55) 30%,
+      rgba(255,255,255,0.0) 60%
+    ),
+    radial-gradient(circle at 88% 92%,
+      rgba(255,255,255,0.5),
+      rgba(255,255,255,0.0) 50%
+    ),
+    radial-gradient(ellipse 90% 60% at 50% 100%,
+      rgba(120, 210, 255, 0.18),
+      rgba(120, 210, 255, 0.0) 70%
+    ),
+    linear-gradient(180deg,
+      rgba(255,255,255,0.55) 0%,
+      rgba(255,255,255,0.15) 35%,
+      rgba(200,230,255,0.08) 60%,
+      rgba(0,20,40,0.08) 100%
+    ),
+    radial-gradient(circle at center,
+      rgba(255,255,255,0.0) 55%,
+      rgba(0,0,0,0.10) 100%
+    );
 }
 
 .modules-right {
@@ -74,10 +121,15 @@ tooltip {
 #network,
 #bluetooth {
   min-width: 30px;
-  margin: 5px;
+  margin: 0 5px;
 }
 
 /* Workspaces */
+#workspaces {
+  padding: 0 10px;
+}
+
+
 #workspaces button {
   all: initial;
   padding: 0 15px;
@@ -142,6 +194,7 @@ tooltip {
 }
 
 /* Tooltips */
+/* Contenitore del tooltip */
 tooltip {
   border-radius: 16px;
 
@@ -182,4 +235,15 @@ tooltip label {
 #custom-idle-indicator.active,
 #custom-notification-silencing-indicator.active {
   color: #a55555;
+}
+
+#custom-weather {
+  margin-left: 7.5px;
+  margin-right: 7.5px;
+}
+
+#custom-weather.unavailable {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
 }
