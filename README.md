@@ -1,3 +1,7 @@
+This fork is an attempt at making things compatible with base Hyprland and providing a personal Setup for me to build ontop of.
+
+Im so thankfull for someone starting on this kind of project and i intend to see it through, to its completion!
+
 # Delfino Plaza
 A Hyprland (Omarchy) Wii/Wii U-inspired theme.
 
